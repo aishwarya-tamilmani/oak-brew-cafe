@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oak & Brew — A Quiet Corner of Europe</title>
+<meta name="description" content="Oak & Brew is a cozy, vintage European coffee house. Handcrafted coffee, warm hospitality, unforgettable moments. Reserve your table today.">
+<meta name="theme-color" content="#5A3E2B">
+<meta property="og:title" content="Oak & Brew — A Quiet Corner of Europe">
+<meta property="og:description" content="Handcrafted coffee, warm hospitality, and a peaceful escape from the everyday.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#F7F2EB',
+          coffee: '#5A3E2B',
+          'coffee-dark': '#3E2A1D',
+          terracotta: '#C46A3A',
+          beige: '#EFE3D3',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+        boxShadow: {
+          soft: '0 20px 45px -20px rgba(58,38,22,0.35)',
+          card: '0 14px 34px -18px rgba(58,38,22,0.28)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{ --coffee:#5A3E2B; --terracotta:#C46A3A; --cream:#F7F2EB; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+  body{ font-family:'Inter',sans-serif; background:var(--cream); color:var(--coffee); }
+  .font-display{ font-family:'Playfair Display', serif; }
+  ::selection{ background:var(--terracotta); color:#fff; }
+  :focus-visible{ outline:2px solid var(--terracotta); outline-offset:3px; }
+
+  /* Loader */
+  #loader{ position:fixed; inset:0; z-index:100; background:var(--coffee); display:flex; align-items:center; justify-content:center; transition:opacity .7s ease, visibility .7s ease; }
+  #loader.done{ opacity:0; visibility:hidden; pointer-events:none; }
+  .loader-cup{ width:52px; height:52px; border:2px solid #F7F2EB; border-radius:50%; border-top-color:transparent; animation:spin 1s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* Scroll progress */
+  #scroll-progress{ position:fixed; top:0; left:0; height:3px; width:0%; background:var(--terracotta); z-index:70; }
+
+  /* Nav */
+  #site-nav{ transition: box-shadow .4s ease, background-color .4s ease, backdrop-filter .4s ease; }
+  #site-nav.scrolled{ background-color:rgba(247,242,235,0.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 10px 30px -20px rgba(58,38,22,0.5); }
+  .nav-link{ position:relative; }
+  .nav-link::after{ content:''; position:absolute; left:0; bottom:-4px; width:0; height:1.5px; background:var(--terracotta); transition:width .3s ease; }
+  .nav-link:hover::after{ width:100%; }
+
+  /* Buttons */
+  .btn{ position:relative; overflow:hidden; }
+  .btn-primary{ background:var(--terracotta); color:#fff; box-shadow:0 14px 28px -14px rgba(196,106,58,0.75); }
+  .btn-primary:hover{ background:#B15E31; transform:translateY(-3px); box-shadow:0 20px 34px -14px rgba(196,106,58,0.85); }
+  .btn-outline{ border:1.5px solid var(--coffee); color:var(--coffee); }
+  .btn-outline:hover{ background:var(--coffee); color:#fff; transform:translateY(-3px); }
+  .ripple{ position:absolute; border-radius:50%; background:rgba(255,255,255,0.5); transform:scale(0); animation:rippleAnim .6s ease-out; pointer-events:none; }
+  @keyframes rippleAnim{ to{ transform:scale(3); opacity:0; } }
+
+  /* Fade up */
+  .fade-up{ opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.22,.9,.3,1), transform .8s cubic-bezier(.22,.9,.3,1); }
+  .fade-up.in-view{ opacity:1; transform:translateY(0); }
+
+  /* Hero */
+  .hero-glow{ background:radial-gradient(circle at 70% 40%, rgba(196,106,58,0.22), transparent 60%); }
+  .float-bean{ animation:floatBean 6s ease-in-out infinite; }
+  .float-bean.delay1{ animation-delay:1.2s; }
+  .float-bean.delay2{ animation-delay:2.4s; }
+  @keyframes floatBean{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-16px) rotate(12deg); } }
+  .hero-ring{ animation:pulseRing 3.5s ease-in-out infinite; }
+  @keyframes pulseRing{ 0%,100%{ opacity:.35; transform:scale(1); } 50%{ opacity:.7; transform:scale(1.04); } }
+  .scroll-line{ animation:scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse{ 0%,100%{ opacity:.3; } 50%{ opacity:1; } }
+
+  /* Eyebrow */
+  .eyebrow{ font-family:'Inter',sans-serif; text-transform:uppercase; letter-spacing:.28em; font-size:.7rem; font-weight:700; color:var(--terracotta); display:inline-flex; align-items:center; gap:10px; }
+  .eyebrow::before{ content:''; width:24px; height:1px; background:var(--terracotta); }
+
+  /* Feature icons row (hero) */
+  .hero-feature{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .hero-feature .icn{ width:38px; height:38px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px -10px rgba(58,38,22,0.35); font-size:1.05rem; }
+
+  /* Cards */
+  .about-card{ background:#fff; border-radius:18px; padding:22px; box-shadow:0 12px 28px -18px rgba(58,38,22,0.3); transition:transform .35s ease, box-shadow .35s ease; }
+  .about-card:hover{ transform:translateY(-6px); box-shadow:0 20px 36px -18px rgba(58,38,22,0.4); }
+
+  /* Menu */
+  .filter-chip{ font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; font-weight:600; color:var(--coffee); padding:10px 22px; border-radius:999px; border:1.5px solid rgba(90,62,43,0.2); background:#fff; transition:all .3s ease; cursor:pointer; }
+  .filter-chip:hover{ border-color:var(--terracotta); color:var(--terracotta); }
+  .filter-chip.active{ background:var(--coffee); color:#fff; border-color:var(--coffee); }
+  .menu-card{ background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 14px 30px -20px rgba(58,38,22,0.35); transition:transform .4s ease, box-shadow .4s ease; }
+  .menu-card:hover{ transform:translateY(-8px); box-shadow:0 26px 44px -20px rgba(58,38,22,0.4); }
+  .menu-card .img-wrap{ overflow:hidden; height:200px; }
+  .menu-card img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .menu-card:hover img{ transform:scale(1.1); }
+
+  /* Why cards */
+  .why-card{ background:#fff; border-radius:20px; padding:34px 26px; box-shadow:0 14px 30px -20px rgba(58,38,22,0.3); transition:transform .4s ease, box-shadow .4s ease, background .4s ease; }
+  .why-card:hover{ transform:translateY(-10px); box-shadow:0 26px 46px -20px rgba(58,38,22,0.4); background:linear-gradient(180deg,#fff, #FBF6EF); }
+  .why-icon{ width:56px; height:56px; border-radius:16px; background:var(--beige,#EFE3D3); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:18px; transition:transform .4s ease, background .4s ease; }
+  .why-card:hover .why-icon{ transform:rotate(-8deg) scale(1.08); background:var(--terracotta); }
+
+  /* Gallery masonry */
+  .masonry{ column-count:1; column-gap:18px; }
+  @media(min-width:640px){ .masonry{ column-count:2; } }
+  @media(min-width:1024px){ .masonry{ column-count:3; } }
+  .masonry-item{ break-inside:avoid; margin-bottom:18px; border-radius:18px; overflow:hidden; cursor:pointer; box-shadow:0 12px 26px -18px rgba(58,38,22,0.35); position:relative; }
+  .masonry-item img{ width:100%; display:block; transition:transform .6s ease; }
+  .masonry-item:hover img{ transform:scale(1.08); }
+  .masonry-item::after{ content:''; position:absolute; inset:0; background:rgba(58,38,22,0); transition:background .4s ease; }
+  .masonry-item:hover::after{ background:rgba(58,38,22,0.14); }
+
+  .lightbox{ position:fixed; inset:0; background:rgba(40,26,16,0.92); z-index:80; display:flex; align-items:center; justify-content:center; padding:5vh 5vw; }
+  .lightbox.hidden{ display:none; }
+  .lightbox img{ max-width:100%; max-height:90vh; border-radius:12px; box-shadow:0 30px 60px -20px rgba(0,0,0,0.6); }
+  .lightbox button{ position:absolute; top:24px; right:28px; color:#fff; font-size:2.2rem; background:none; border:none; cursor:pointer; }
+
+  /* Testimonials */
+  .stars{ color:var(--terracotta); letter-spacing:3px; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:rgba(90,62,43,0.25); border:none; cursor:pointer; transition:all .3s ease; }
+  .dot.active{ background:var(--terracotta); width:24px; border-radius:5px; }
+
+  /* FAQ */
+  .faq-item{ border:1px solid rgba(90,62,43,0.14); border-radius:16px; overflow:hidden; background:#fff; }
+  .faq-q{ width:100%; text-align:left; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; font-family:'Playfair Display',serif; font-size:1.08rem; color:var(--coffee); background:none; border:none; cursor:pointer; }
+  .faq-icon{ transition:transform .35s ease; flex-shrink:0; margin-left:16px; color:var(--terracotta); }
+  .faq-item.open .faq-icon{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .45s ease, padding .45s ease; padding:0 24px; color:rgba(90,62,43,0.75); font-size:.93rem; line-height:1.7; }
+  .faq-item.open .faq-a{ max-height:220px; padding:0 24px 22px; }
+
+  /* Contact */
+  .contact-card{ display:flex; align-items:center; gap:16px; background:#fff; border-radius:16px; padding:20px 22px; box-shadow:0 12px 26px -18px rgba(58,38,22,0.3); transition:transform .3s ease; }
+  .contact-card:hover{ transform:translateY(-4px); }
+  .map-placeholder{ background:repeating-linear-gradient(45deg, rgba(90,62,43,0.05), rgba(90,62,43,0.05) 12px, rgba(90,62,43,0.09) 12px, rgba(90,62,43,0.09) 24px), #EFE3D3; }
+
+  /* Reserve modal */
+  .reserve-modal{ position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .reserve-modal.hidden{ display:none; }
+  .reserve-backdrop{ position:absolute; inset:0; background:rgba(40,26,16,0.6); }
+  .reserve-panel{ position:relative; background:var(--cream); border-radius:22px; padding:38px 32px; max-width:420px; width:100%; box-shadow:0 40px 80px -20px rgba(0,0,0,0.4); }
+  .input-field{ width:100%; border:1.5px solid rgba(90,62,43,0.22); border-radius:12px; padding:12px 14px; font-size:.92rem; background:#fff; color:var(--coffee); transition:border-color .3s ease; }
+  .input-field:focus{ border-color:var(--terracotta); outline:none; }
+
+  /* Floating buttons */
+  .whatsapp-fab{ position:fixed; bottom:24px; left:24px; z-index:50; width:54px; height:54px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 26px -10px rgba(0,0,0,0.4); transition:transform .3s ease; }
+  .whatsapp-fab:hover{ transform:scale(1.08); }
+  .back-to-top{ position:fixed; bottom:24px; right:24px; z-index:50; width:48px; height:48px; border-radius:50%; background:var(--coffee); color:#fff; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(10px); transition:all .35s ease; box-shadow:0 12px 26px -10px rgba(0,0,0,0.4); }
+  .back-to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+
+  .divider-wisp svg{ width:100%; height:22px; display:block; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Loader -->
+<div id="loader" aria-hidden="true"><div class="loader-cup"></div></div>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- NAVBAR -->
+<header id="site-nav" class="sticky top-0 z-40">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
+    <a href="#home" class="font-display text-xl md:text-2xl text-coffee flex items-center gap-2">
+      <span class="w-9 h-9 rounded-full bg-coffee text-cream flex items-center justify-center text-sm">O&amp;B</span>
+      Oak &amp; Brew
+    </a>
+    <ul class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide text-coffee/90">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#menu" class="nav-link">Menu</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#why" class="nav-link">Why Us</a></li>
+      <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+      <li><a href="#faq" class="nav-link">FAQ</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <button class="btn btn-primary hidden md:inline-flex text-xs font-semibold uppercase tracking-wide px-6 py-3 rounded-full transition-all duration-300" onclick="openReserve(event)">Reserve Table</button>
+      <button id="menu-toggle" class="lg:hidden text-coffee" aria-label="Open menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="lg:hidden hidden flex-col bg-cream/98 backdrop-blur px-6 pb-6 gap-1 text-coffee text-sm font-medium">
+    <a href="#home" class="mobile-link block py-3 border-b border-coffee/10">Home</a>
+    <a href="#about" class="mobile-link block py-3 border-b border-coffee/10">About</a>
+    <a href="#menu" class="mobile-link block py-3 border-b border-coffee/10">Menu</a>
+    <a href="#gallery" class="mobile-link block py-3 border-b border-coffee/10">Gallery</a>
+    <a href="#why" class="mobile-link block py-3 border-b border-coffee/10">Why Us</a>
+    <a href="#testimonials" class="mobile-link block py-3 border-b border-coffee/10">Reviews</a>
+    <a href="#faq" class="mobile-link block py-3 border-b border-coffee/10">FAQ</a>
+    <a href="#contact" class="mobile-link block py-3 border-b border-coffee/10">Contact</a>
+    <button class="btn btn-primary w-full mt-4 text-xs font-semibold uppercase tracking-wide px-6 py-3 rounded-full" onclick="openReserve(event)">Reserve Table</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-[80vh] flex items-center overflow-hidden hero-glow">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-14 grid lg:grid-cols-[45%_55%] gap-14 items-center w-full">
+
+    <!-- Left -->
+    <div class="fade-up">
+      <span class="inline-flex items-center gap-2 bg-white text-terracotta text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full shadow-card mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span> Welcome to Oak &amp; Brew
+      </span>
+      <h1 class="font-display text-coffee text-5xl sm:text-6xl leading-[1.05] mb-6">
+        Freshly Brewed <span class="italic text-terracotta">Happiness.</span>
+      </h1>
+      <p class="text-coffee/70 text-base leading-relaxed max-w-md mb-8">
+        Where handcrafted coffee meets cozy conversations, peaceful mornings, and unforgettable moments — a quiet European escape in the middle of your day.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-10">
+        <button class="btn btn-primary text-xs font-semibold uppercase tracking-wide px-7 py-4 rounded-full transition-all duration-300" onclick="openReserve(event)">Reserve a Table</button>
+        <a href="#menu" class="btn btn-outline text-xs font-semibold uppercase tracking-wide px-7 py-4 rounded-full transition-all duration-300 inline-block">Explore Menu</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">
+        <div class="hero-feature"><span class="icn">🔥</span><span class="text-xs font-semibold text-coffee/80">Freshly Roasted</span></div>
+        <div class="hero-feature"><span class="icn">🌱</span><span class="text-xs font-semibold text-coffee/80">Locally Sourced</span></div>
+        <div class="hero-feature"><span class="icn">✋</span><span class="text-xs font-semibold text-coffee/80">Handcrafted</span></div>
+        <div class="hero-feature"><span class="icn">🤍</span><span class="text-xs font-semibold text-coffee/80">Made with Love</span></div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="fade-up relative flex justify-center lg:justify-end" style="transition-delay:.15s">
+      <div class="hero-ring absolute -inset-6 rounded-[2.5rem] border border-terracotta/30 hidden sm:block"></div>
+      <div class="relative rounded-[2rem] overflow-hidden shadow-soft w-full max-w-md">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1000&auto=format&fit=crop" alt="Latte art in a warm, sunlit café" class="w-full h-[440px] object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-coffee-dark/40 via-transparent to-transparent"></div>
+      </div>
+      <span class="float-bean absolute -top-6 -left-4 text-4xl hidden sm:block">☕</span>
+      <span class="float-bean delay1 absolute top-1/3 -right-5 text-3xl hidden sm:block">🫘</span>
+      <span class="float-bean delay2 absolute -bottom-6 left-10 text-3xl hidden sm:block">🫘</span>
+      <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 bg-white rounded-2xl px-5 py-3 shadow-soft flex items-center gap-3 whitespace-nowrap">
+        <span class="text-lg">🗺️</span>
+        <span class="font-display text-sm text-coffee">A Quiet Corner of Europe</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-coffee/50 hidden sm:flex flex-col items-center gap-2" aria-label="Scroll down">
+    <span class="block w-px h-9 bg-coffee/30 scroll-line"></span>
+    <span class="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+  </a>
+</section>
+
+<div class="divider-wisp max-w-7xl mx-auto px-6"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 Q 100 2, 200 20 T 400 20 T 600 20 T 800 20 T 1000 20 T 1200 20" stroke="#C46A3A" stroke-width="1" fill="none" opacity="0.4"/></svg></div>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="fade-up relative">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1100&auto=format&fit=crop" alt="Barista at work in a rustic café" class="rounded-[1.75rem] shadow-soft w-full h-[460px] object-cover" loading="lazy">
+      <div class="absolute -bottom-8 -right-6 bg-coffee text-cream rounded-2xl px-7 py-5 shadow-soft hidden sm:block">
+        <p class="font-display text-3xl">12+</p>
+        <p class="text-xs uppercase tracking-wide text-cream/70">Years of Craft</p>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay:.1s">
+      <p class="eyebrow mb-4">Our Story</p>
+      <h2 class="font-display text-4xl md:text-5xl leading-tight mb-6">A little corner of Europe, brewed daily.</h2>
+      <p class="text-coffee/70 leading-relaxed mb-4">Oak &amp; Brew began with a simple belief: coffee is best enjoyed slowly. Inspired by the coffee houses of Vienna and Lisbon, we roast our beans in small batches and source ingredients from farms we know by name.</p>
+      <p class="text-coffee/70 leading-relaxed mb-10">Every cup is handcrafted, every pastry baked before dawn, and every guest welcomed like they've been coming for years — because many have.</p>
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="about-card">
+          <span class="text-2xl">🌿</span>
+          <p class="font-display text-lg mt-3 mb-1">Quality Beans</p>
+          <p class="text-xs text-coffee/60 leading-relaxed">Single-origin, small-batch roasted weekly.</p>
+        </div>
+        <div class="about-card">
+          <span class="text-2xl">👩‍🍳</span>
+          <p class="font-display text-lg mt-3 mb-1">Expert Baristas</p>
+          <p class="text-xs text-coffee/60 leading-relaxed">Years of craft in every pour.</p>
+        </div>
+        <div class="about-card">
+          <span class="text-2xl">🕯️</span>
+          <p class="font-display text-lg mt-3 mb-1">Cozy Atmosphere</p>
+          <p class="text-xs text-coffee/60 leading-relaxed">Soft light, quiet corners, room to breathe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-24 bg-beige/50">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="text-center max-w-xl mx-auto mb-14 fade-up">
+      <p class="eyebrow justify-center mb-4">The Menu</p>
+      <h2 class="font-display text-4xl md:text-5xl">Crafted, cup by cup.</h2>
+    </div>
+    <div id="menu-filters" class="flex flex-wrap justify-center gap-3 mb-12 fade-up">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="coffee">Coffee</button>
+      <button class="filter-chip" data-filter="tea">Tea</button>
+      <button class="filter-chip" data-filter="breakfast">Breakfast</button>
+      <button class="filter-chip" data-filter="sandwiches">Sandwiches</button>
+      <button class="filter-chip" data-filter="desserts">Desserts</button>
+      <button class="filter-chip" data-filter="pastries">Pastries</button>
+    </div>
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="py-24 bg-coffee text-cream relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 relative">
+    <div class="text-center max-w-xl mx-auto mb-14 fade-up">
+      <p class="eyebrow justify-center mb-4">Why Oak &amp; Brew</p>
+      <h2 class="font-display text-4xl md:text-5xl">Reasons to linger a little longer.</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="why-card fade-up">
+        <span class="why-icon">☕</span>
+        <h3 class="font-display text-xl mb-2 text-coffee">Freshly Roasted Beans</h3>
+        <p class="text-coffee/60 text-sm leading-relaxed">Small batches, roasted weekly, never bitter.</p>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:.08s">
+        <span class="why-icon">🧑‍🍳</span>
+        <h3 class="font-display text-xl mb-2 text-coffee">Handcrafted Recipes</h3>
+        <p class="text-coffee/60 text-sm leading-relaxed">Every drink made to order, by hand, with care.</p>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:.16s">
+        <span class="why-icon">🕯️</span>
+        <h3 class="font-display text-xl mb-2 text-coffee">Relaxing Ambience</h3>
+        <p class="text-coffee/60 text-sm leading-relaxed">Soft light, quiet corners, room to breathe.</p>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:.24s">
+        <span class="why-icon">📶</span>
+        <h3 class="font-display text-xl mb-2 text-coffee">Free Wi-Fi &amp; Workspace</h3>
+        <p class="text-coffee/60 text-sm leading-relaxed">Stay a while — plugs and Wi-Fi at every table.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-24 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="text-center max-w-xl mx-auto mb-14 fade-up">
+      <p class="eyebrow justify-center mb-4">Inside Oak &amp; Brew</p>
+      <h2 class="font-display text-4xl md:text-5xl">A glimpse of the room.</h2>
+    </div>
+    <div id="gallery-grid" class="masonry fade-up"></div>
+  </div>
+</section>
+
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button id="lightbox-close" aria-label="Close preview">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-24 bg-beige/50">
+  <div class="max-w-3xl mx-auto px-6 md:px-10 text-center">
+    <p class="eyebrow justify-center mb-4">Loved by Regulars</p>
+    <h2 class="font-display text-4xl md:text-5xl mb-14">What our guests say.</h2>
+    <div id="testimonial-track" class="relative overflow-hidden bg-white rounded-[1.75rem] shadow-soft py-12 px-8">
+      <div id="testimonial-slides" class="flex transition-transform duration-700 ease-out"></div>
+    </div>
+    <div id="testimonial-dots" class="flex justify-center gap-2 mt-8"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 bg-cream">
+  <div class="max-w-3xl mx-auto px-6 md:px-10">
+    <div class="text-center mb-14 fade-up">
+      <p class="eyebrow justify-center mb-4">Good to Know</p>
+      <h2 class="font-display text-4xl md:text-5xl">Frequently asked.</h2>
+    </div>
+    <div id="faq-list" class="space-y-3 fade-up"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-coffee text-cream">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="text-center max-w-xl mx-auto mb-14 fade-up">
+      <p class="eyebrow justify-center mb-4">Visit Us</p>
+      <h2 class="font-display text-4xl md:text-5xl">Come say hello.</h2>
+    </div>
+    <div class="grid lg:grid-cols-5 gap-10">
+      <div class="lg:col-span-2 grid sm:grid-cols-2 lg:grid-cols-1 gap-5 fade-up">
+        <div class="contact-card">
+          <span class="text-2xl">📍</span>
+          <div><p class="font-display text-lg text-coffee">Address</p><p class="text-coffee/60 text-sm">14 Linden Lane, Old Town Quarter</p></div>
+        </div>
+        <div class="contact-card">
+          <span class="text-2xl">📞</span>
+          <div><p class="font-display text-lg text-coffee">Phone</p><p class="text-coffee/60 text-sm">+1 (555) 014-2837</p></div>
+        </div>
+        <div class="contact-card">
+          <span class="text-2xl">🕒</span>
+          <div><p class="font-display text-lg text-coffee">Hours</p><p class="text-coffee/60 text-sm">Mon–Fri 7am–8pm · Sat–Sun 8am–9pm</p></div>
+        </div>
+        <div class="contact-card">
+          <span class="text-2xl">📷</span>
+          <div><p class="font-display text-lg text-coffee">Instagram</p><p class="text-coffee/60 text-sm">@oakandbrew</p></div>
+        </div>
+      </div>
+      <div class="lg:col-span-3 rounded-[1.75rem] overflow-hidden map-placeholder h-[340px] lg:h-auto fade-up" style="transition-delay:.1s">
+        <div class="w-full h-full flex items-center justify-center flex-col gap-2 text-coffee/50">
+          <span class="text-3xl">🗺️</span>
+          <p class="text-sm">Map preview — embed Google Maps here</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-coffee-dark text-cream/70 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+    <div>
+      <p class="font-display text-2xl text-cream mb-3 flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center text-xs">O&amp;B</span>
+        Oak &amp; Brew
+      </p>
+      <p class="text-sm italic mb-5">"Crafted with love, served with warmth."</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-9 h-9 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition-colors" aria-label="Instagram">📷</a>
+        <a href="#" class="w-9 h-9 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition-colors" aria-label="Facebook">📘</a>
+        <a href="#" class="w-9 h-9 rounded-full bg-cream/10 flex items-center justify-center hover:bg-terracotta transition-colors" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="text-sm">
+      <p class="uppercase tracking-wide text-cream/50 mb-4 text-xs">Quick Links</p>
+      <ul class="space-y-2">
+        <li><a href="#about" class="hover:text-cream transition-colors">About</a></li>
+        <li><a href="#menu" class="hover:text-cream transition-colors">Menu</a></li>
+        <li><a href="#gallery" class="hover:text-cream transition-colors">Gallery</a></li>
+        <li><a href="#contact" class="hover:text-cream transition-colors">Contact</a></li>
+      </ul>
+    </div>
+    <div class="text-sm">
+      <p class="uppercase tracking-wide text-cream/50 mb-4 text-xs">Hours</p>
+      <p>Mon–Fri: 7am – 8pm</p>
+      <p>Sat–Sun: 8am – 9pm</p>
+    </div>
+    <div class="text-sm">
+      <p class="uppercase tracking-wide text-cream/50 mb-4 text-xs">Connect</p>
+      <p>+1 (555) 014-2837</p>
+      <p>hello@oakandbrew.co</p>
+    </div>
+  </div>
+  <p class="text-center text-xs text-cream/40 border-t border-cream/10 pt-6">&copy; <span id="year"></span> Oak &amp; Brew. All rights reserved.</p>
+</footer>
+
+<!-- Reserve Modal -->
+<div id="reserve-modal" class="reserve-modal hidden" role="dialog" aria-modal="true" aria-label="Reserve a table">
+  <div class="reserve-backdrop" onclick="closeReserve()"></div>
+  <div class="reserve-panel">
+    <button class="reserve-close absolute top-4 right-5 text-2xl text-coffee" onclick="closeReserve()" aria-label="Close">&times;</button>
+    <p class="eyebrow mb-3">Reserve a Table</p>
+    <h3 class="font-display text-3xl mb-6">We'll save your seat.</h3>
+    <form id="reserve-form" class="space-y-4">
+      <input required type="text" placeholder="Full name" class="input-field">
+      <div class="grid grid-cols-2 gap-4">
+        <input required type="date" class="input-field">
+        <input required type="time" class="input-field">
+      </div>
+      <input required type="number" min="1" max="12" placeholder="Guests" class="input-field">
+      <button type="submit" class="btn btn-primary w-full text-xs font-semibold uppercase tracking-wide px-7 py-4 rounded-full transition-all duration-300">Confirm Reservation</button>
+    </form>
+    <p id="reserve-success" class="hidden text-terracotta text-sm mt-4">Thank you — your table is reserved. We'll see you soon.</p>
+  </div>
+</div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/15550142837" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2.05 22l5.28-1.38a9.9 9.9 0 0 0 4.71 1.2h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.08h-.01a8.17 8.17 0 0 1-4.16-1.14l-.3-.18-3.13.82.84-3.05-.2-.31a8.14 8.14 0 0 1-1.26-4.35c0-4.5 3.67-8.17 8.19-8.17 4.51 0 8.18 3.67 8.18 8.17 0 4.51-3.67 8.21-8.15 8.21Zm4.48-6.13c-.24-.12-1.44-.71-1.67-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+</a>
+
+<!-- Back to top -->
+<button id="back-to-top" class="back-to-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Loader */
+  window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('done'), 450));
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 1600);
+
+  /* Scroll progress + nav state + back to top */
+  const progress = document.getElementById('scroll-progress');
+  const nav = document.getElementById('site-nav');
+  const backToTop = document.getElementById('back-to-top');
+  const onScroll = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+    nav.classList.toggle('scrolled', scrollTop > 30);
+    backToTop.classList.toggle('show', scrollTop > 500);
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* Mobile menu */
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('flex');
+    mobileMenu.classList.toggle('hidden');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex');
+  }));
+
+  /* Fade up on scroll */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  /* Button ripple */
+  document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', function (e) {
+      const rect = this.getBoundingClientRect();
+      const circle = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      circle.style.width = circle.style.height = size + 'px';
+      circle.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      circle.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      circle.className = 'ripple';
+      this.appendChild(circle);
+      setTimeout(() => circle.remove(), 650);
+    });
+  });
+
+  /* MENU DATA */
+  const menuItems = [
+    { name: 'Oat Milk Flat White', cat: 'coffee', price: '$4.75', desc: 'Double ristretto, silky steamed oat milk.', img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Classic Espresso', cat: 'coffee', price: '$3.25', desc: 'Rich, bold shot from our house blend.', img: 'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Vanilla Cold Brew', cat: 'coffee', price: '$5.00', desc: 'Steeped 18 hours, hint of vanilla bean.', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Chamomile Bloom Tea', cat: 'tea', price: '$4.00', desc: 'Whole chamomile flowers, honey on the side.', img: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Earl Grey Latte', cat: 'tea', price: '$4.50', desc: 'Bergamot-forward, steamed milk, soft foam.', img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Berry Yogurt Bowl', cat: 'breakfast', price: '$6.75', desc: 'House granola, seasonal berries, honey drizzle.', img: 'https://images.unsplash.com/photo-1517093157656-b9eccef91cb1?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Avocado Toast', cat: 'breakfast', price: '$8.50', desc: 'Sourdough, smashed avocado, chili flake, lemon.', img: 'https://images.unsplash.com/photo-1584365685547-9a5fb6f3a70c?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Roasted Veg Sandwich', cat: 'sandwiches', price: '$9.00', desc: 'Grilled focaccia, seasonal vegetables, herb aioli.', img: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Turkey & Brie Panini', cat: 'sandwiches', price: '$9.75', desc: 'Pressed sourdough, cranberry, melted brie.', img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Basque Cheesecake', cat: 'desserts', price: '$5.50', desc: 'Burnt top, creamy center, no crust needed.', img: 'https://images.unsplash.com/photo-1567171466295-4afa63d45416?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Dark Chocolate Torte', cat: 'desserts', price: '$6.00', desc: 'Rich, dense, a little bit of sea salt.', img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Almond Croissant', cat: 'pastries', price: '$4.25', desc: 'Laminated dough, almond cream, toasted flakes.', img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600&auto=format&fit=crop' },
+    { name: 'Pain au Chocolat', cat: 'pastries', price: '$4.00', desc: 'Buttery layers, dark chocolate batons.', img: 'https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=600&auto=format&fit=crop' },
+  ];
+
+  const menuGrid = document.getElementById('menu-grid');
+  function renderMenu(filter) {
+    menuGrid.innerHTML = '';
+    menuItems.filter(i => filter === 'all' || i.cat === filter).forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'menu-card';
+      card.innerHTML = `
+        <div class="img-wrap"><img src="${item.img}" alt="${item.name}" loading="lazy"></div>
+        <div class="p-5">
+          <div class="flex justify-between items-start gap-3 mb-1">
+            <h3 class="font-display text-lg leading-snug">${item.name}</h3>
+            <span class="font-display text-terracotta text-lg whitespace-nowrap">${item.price}</span>
+          </div>
+          <p class="text-sm text-coffee/60 leading-relaxed">${item.desc}</p>
+        </div>`;
+      menuGrid.appendChild(card);
+    });
+  }
+  renderMenu('all');
+  document.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu(btn.dataset.filter);
+    });
+  });
+
+  /* GALLERY */
+  const galleryImages = [
+    { src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=900&auto=format&fit=crop', alt: 'Cozy café corner with warm lighting' },
+    { src: 'https://images.unsplash.com/photo-1453614512568-c4024d13c247?q=80&w=700&auto=format&fit=crop', alt: 'Latte art close up' },
+    { src: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=800&auto=format&fit=crop', alt: 'Books and coffee on a wooden table' },
+    { src: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=900&auto=format&fit=crop', alt: 'Vintage café interior with plants' },
+    { src: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=700&auto=format&fit=crop', alt: 'Sunlit seating area' },
+    { src: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=800&auto=format&fit=crop', alt: 'Fresh pastries on display' },
+  ];
+  const galleryGrid = document.getElementById('gallery-grid');
+  galleryImages.forEach(img => {
+    const div = document.createElement('div');
+    div.className = 'masonry-item';
+    div.innerHTML = `<img src="${img.src}" alt="${img.alt}" loading="lazy">`;
+    div.addEventListener('click', () => openLightbox(img.src, img.alt));
+    galleryGrid.appendChild(div);
+  });
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  function openLightbox(src, alt) { lightboxImg.src = src; lightboxImg.alt = alt; lightbox.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+  function closeLightbox() { lightbox.classList.add('hidden'); document.body.style.overflow = ''; }
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLightbox(); closeReserveModal(); } });
+
+  /* TESTIMONIALS */
+  const testimonials = [
+    { name: 'Elena M.', role: 'Regular since 2021', quote: 'Every visit feels like a small escape. The oat flat white is my Sunday ritual.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop' },
+    { name: 'Daniel R.', role: 'Remote worker', quote: 'Best café to work from — quiet corners, strong Wi-Fi, and even stronger coffee.', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop' },
+    { name: 'Sofia & Marco', role: 'First date, now regulars', quote: 'We had our first date here. Three years later, it is still our spot.', avatar: 'https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=200&auto=format&fit=crop' },
+  ];
+  const slidesTrack = document.getElementById('testimonial-slides');
+  const dotsWrap = document.getElementById('testimonial-dots');
+  testimonials.forEach((t, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'min-w-full px-2';
+    slide.innerHTML = `
+      <img src="${t.avatar}" alt="${t.name}" class="w-14 h-14 rounded-full object-cover mx-auto mb-4 border-2 border-white shadow-card">
+      <p class="stars mb-4">★★★★★</p>
+      <p class="font-display text-xl md:text-2xl leading-snug mb-5">&ldquo;${t.quote}&rdquo;</p>
+      <p class="text-sm uppercase tracking-wide text-coffee/50">${t.name} — ${t.role}</p>`;
+    slidesTrack.appendChild(slide);
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsWrap.appendChild(dot);
+  });
+  let currentSlide = 0;
+  function goToSlide(i) {
+    currentSlide = i;
+    slidesTrack.style.transform = `translateX(-${i * 100}%)`;
+    dotsWrap.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+  }
+  let autoSlide = setInterval(() => goToSlide((currentSlide + 1) % testimonials.length), 5000);
+  const track = document.getElementById('testimonial-track');
+  track.addEventListener('mouseenter', () => clearInterval(autoSlide));
+  track.addEventListener('mouseleave', () => { autoSlide = setInterval(() => goToSlide((currentSlide + 1) % testimonials.length), 5000); });
+
+  /* FAQ */
+  const faqs = [
+    { q: 'Do you accept reservations?', a: 'Yes — use the Reserve Table button to book a spot, especially for weekend mornings when we get cozy and full.' },
+    { q: 'Is there parking nearby?', a: 'Street parking is available on Linden Lane, and a public lot sits two minutes\u2019 walk from our door.' },
+    { q: 'Do you offer free Wi-Fi?', a: 'Absolutely. Fast, free Wi-Fi is available throughout the café, plus outlets at most tables.' },
+    { q: 'Are pets allowed?', a: 'Well-behaved dogs are welcome on our outdoor patio. We even keep a water bowl out for them.' },
+    { q: 'What are your opening hours?', a: 'Monday–Friday 7am–8pm, Saturday–Sunday 8am–9pm. Holiday hours may vary slightly.' },
+    { q: 'Do you have vegan or gluten-free options?', a: 'Yes — oat and almond milk, several vegan pastries, and gluten-free options are marked clearly on our menu.' },
+  ];
+  const faqList = document.getElementById('faq-list');
+  faqs.forEach((f) => {
+    const item = document.createElement('div');
+    item.className = 'faq-item';
+    item.innerHTML = `<button class="faq-q"><span>${f.q}</span><span class="faq-icon">+</span></button><div class="faq-a"><p>${f.a}</p></div>`;
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      faqList.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+    faqList.appendChild(item);
+  });
+
+  /* Reserve modal */
+  window.openReserve = function (e) { document.getElementById('reserve-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; };
+  window.closeReserve = closeReserveModal;
+  function closeReserveModal() { document.getElementById('reserve-modal').classList.add('hidden'); document.body.style.overflow = ''; }
+  document.getElementById('reserve-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.classList.add('hidden');
+    document.getElementById('reserve-success').classList.remove('hidden');
+  });
+});
+</script>
+</body>
+</html>
